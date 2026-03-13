@@ -2421,7 +2421,7 @@ void SpirvBuilder::emitAtomic(const ir::Op& op, const ir::Type& type, uint32_t i
   auto semantics = spv::MemorySemanticsMaskNone;
 
   if (scope != spv::ScopeInvocation) {
-    semantics = spv::MemorySemanticsAcquireReleaseMask |
+    /* semantics = spv::MemorySemanticsAcquireReleaseMask |
                 spv::MemorySemanticsMakeVisibleMask |
                 spv::MemorySemanticsMakeAvailableMask;
 
@@ -2431,7 +2431,7 @@ void SpirvBuilder::emitAtomic(const ir::Op& op, const ir::Type& type, uint32_t i
     } else if (atomicOp == ir::AtomicOp::eStore) {
       semantics = spv::MemorySemanticsReleaseMask |
                   spv::MemorySemanticsMakeAvailableMask;
-    }
+    } */
 
     semantics = spv::MemorySemanticsMask(memoryTypes | semantics);
   }
